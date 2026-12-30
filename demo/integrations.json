@@ -1,0 +1,83 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "default",
+      "projects": [
+        {
+          "project": "turnos-github",
+          "task_system": {
+            "kind": "github",
+            "secret_ref": "aws-sm://github-demo",
+            "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos" }
+          },
+          "doc_store": {
+            "kind": "github-repo",
+            "secret_ref": "aws-sm://github-demo",
+            "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
+          },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "process": { "review": { "enabled": true, "inline": true, "level": "standard" } }
+        },
+        {
+          "project": "turnos-notion",
+          "task_system": {
+            "kind": "notion",
+            "secret_ref": "aws-sm://notion-turnos-notion",
+            "settings": {
+              "data_source_id": "00000000000000000000000000000000",
+              "state_map": { "Active": "En curso", "Resolved": "En revisión", "Closed": "Hecho", "Removed": "Descartada" },
+              "component_map": {
+                "turnos": { "repo": "https://github.com/nigavazquez/sdlc-demo-turnos", "base_branch": "main" }
+              },
+              "spec": {
+                "scope_headings": ["En 30 segundos", "Alcance"],
+                "criteria_headings": ["Criterios de aceptación"],
+                "pending_marker": "PROPUESTO"
+              }
+            }
+          },
+          "doc_store": {
+            "kind": "github-repo",
+            "secret_ref": "aws-sm://github-demo",
+            "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
+          },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "process": { "flow_origins": ["ticket", "standard"], "default_origin": "ticket" }
+        },
+        {
+          "project": "turnos-jira",
+          "task_system": {
+            "kind": "jira",
+            "secret_ref": "aws-sm://jira-turnos-jira",
+            "settings": {
+              "site": "tu-sitio.atlassian.net",
+              "project_key": "KAN",
+              "component_field": "customfield_10042",
+              "capabilities": ["read", "comment"],
+              "component_map": {
+                "App": { "repo": "https://github.com/nigavazquez/sdlc-demo-turnos", "base_branch": "main" }
+              },
+              "spec": {
+                "scope_headings": ["En 30 segundos", "Alcance"],
+                "criteria_headings": ["Criterios de aceptación"],
+                "pending_marker": "PROPUESTO"
+              },
+              "qa_comment": true
+            }
+          },
+          "doc_store": {
+            "kind": "github-repo",
+            "secret_ref": "aws-sm://github-demo",
+            "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
+          },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "process": {
+            "flow_origins": ["ticket"],
+            "default_origin": "ticket",
+            "creation": { "default": "external", "allow_override": false }
+          }
+        }
+      ]
+    }
+  ]
+}
