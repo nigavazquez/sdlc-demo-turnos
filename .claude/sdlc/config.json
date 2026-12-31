@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "server_url": "http://localhost:3103",
+  "workspace": "turnos-github",
+  "default_branch": "main",
+  "protected_branches": [
+    "main"
+  ],
+  "exclude": [],
+  "installed_from": "5ffc98c3ccd1bd2dd31638e57440e17b2690295b",
+  "installed_with": {
+    "version": "0.3.0",
+    "origin": "npm"
+  },
+  "agent_marks": [
+    "claude"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sdlc": {
+      "type": "http",
+      "url": "http://localhost:3103/mcp"
+    }
+  }
+}

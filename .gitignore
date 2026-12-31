@@ -1,2 +1,7 @@
 turnos.json
 node_modules/
+
+# sdlc (gate)
+.claude/sdlc/lease.json
+.claude/sdlc/cache.json
+.claude/worktrees/
