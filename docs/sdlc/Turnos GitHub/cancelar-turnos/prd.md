@@ -7,7 +7,7 @@
 | Q / Año | Q1 / 2027 |
 | Tipo de Iniciativa | New Feature |
 | Prioridad | Media |
-| Estado | Draft |
+| Estado | Approved |
 | Fecha | 2026-12-31 |
 
 ## Resumen Ejecutivo
@@ -26,8 +26,8 @@ La app es un ejemplo de demostración. Completa el ciclo básico de la agenda (r
 
 ## Usuarios
 
-- **Cliente con un turno reservado**: no puede cancelarlo cuando no va a asistir.
-- **Persona que atiende la agenda**: usa la línea de comandos y gestiona los turnos. No puede liberar un horario que el cliente no va a usar.
+- **Cliente con un turno reservado**: no puede cancelarlo cuando no va a asistir. Pide la cancelación a quien atiende la agenda.
+- **Persona que atiende la agenda**: usa la línea de comandos y es la única que cancela, a pedido del cliente.
 
 ## Métricas de éxito
 
@@ -48,7 +48,7 @@ Las métricas se verifican con pruebas, porque no hay datos de uso.
 
 ## Requisitos Funcionales
 
-- **REQ-1**: El sistema debe permitir cancelar un turno, indicando su número, hasta 24 horas antes de su inicio. Con exactamente 24 horas todavía se puede.
+- **REQ-1**: El sistema debe permitir que quien atiende la agenda cancele un turno, indicando su número, hasta 24 horas antes de su inicio. Con exactamente 24 horas todavía se puede.
 - **REQ-2**: El sistema debe permitir hacerlo desde la línea de comandos con `turnos cancelar <número>`, sin pedir confirmación, informando qué turno se canceló.
 - **REQ-3**: El sistema debe rechazar la cancelación de un turno pasado y explicar el motivo. Un turno es pasado desde su hora de inicio, incluida.
 - **REQ-4**: El sistema debe rechazar la cancelación cuando faltan menos de 24 horas y explicar el motivo.
@@ -73,6 +73,7 @@ Las métricas se verifican con pruebas, porque no hay datos de uso.
 
 - Cobros. Razón: decisión de producto; no hay cargos ni reembolsos por cancelar.
 - Avisos. Razón: decisión de producto; no se notifica a nadie.
+- Que el cliente cancele por su cuenta. Razón: la app no tiene usuarios ni permisos.
 - Reprogramar un turno. Razón: se puede cancelar y reservar de nuevo.
 - Deshacer una cancelación. Razón: se puede volver a reservar.
 - Registrar el motivo de la cancelación. Razón: nadie lo consulta hoy.
@@ -94,7 +95,7 @@ Las métricas se verifican con pruebas, porque no hay datos de uso.
 
 ## Preguntas abiertas
 
-- ¿El cliente cancela por su cuenta desde la línea de comandos, o se lo pide a quien atiende la agenda? Este borrador supone lo segundo: la app no tiene usuarios ni permisos. Dueño: Nicolas Vazquez. Fecha objetivo: antes del RFC.
+Ninguna.
 
 ## Referencias / Mockups
 
