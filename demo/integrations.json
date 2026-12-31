@@ -7,15 +7,15 @@
           "project": "turnos-github",
           "task_system": {
             "kind": "github",
-            "secret_ref": "aws-sm://github-demo",
+            "secret_ref": "aws-sm://github-token",
             "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos" }
           },
           "doc_store": {
             "kind": "github-repo",
-            "secret_ref": "aws-sm://github-demo",
+            "secret_ref": "aws-sm://github-token",
             "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
           },
-          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-token", "settings": {} },
           "process": { "review": { "enabled": true, "inline": true, "level": "standard" } }
         },
         {
@@ -38,10 +38,10 @@
           },
           "doc_store": {
             "kind": "github-repo",
-            "secret_ref": "aws-sm://github-demo",
+            "secret_ref": "aws-sm://github-token",
             "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
           },
-          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-token", "settings": {} },
           "process": { "flow_origins": ["ticket", "standard"], "default_origin": "ticket" }
         },
         {
@@ -67,10 +67,10 @@
           },
           "doc_store": {
             "kind": "github-repo",
-            "secret_ref": "aws-sm://github-demo",
+            "secret_ref": "aws-sm://github-token",
             "settings": { "owner": "nigavazquez", "repo": "sdlc-demo-turnos", "basePath": "docs/sdlc" }
           },
-          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-demo", "settings": {} },
+          "pr_provider": { "kind": "github", "secret_ref": "aws-sm://github-token", "settings": {} },
           "process": {
             "flow_origins": ["ticket"],
             "default_origin": "ticket",

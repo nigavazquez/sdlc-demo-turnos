@@ -1,0 +1,41 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "default",
+      "projects": [
+        {
+          "project": "turnos-github",
+          "task_system": {
+            "kind": "github",
+            "secret_ref": "aws-sm://github-token",
+            "settings": {
+              "owner": "nigavazquez",
+              "repo": "sdlc-demo-turnos"
+            }
+          },
+          "doc_store": {
+            "kind": "github-repo",
+            "secret_ref": "aws-sm://github-token",
+            "settings": {
+              "owner": "nigavazquez",
+              "repo": "sdlc-demo-turnos",
+              "basePath": "docs/sdlc"
+            }
+          },
+          "pr_provider": {
+            "kind": "github",
+            "secret_ref": "aws-sm://github-token",
+            "settings": {}
+          },
+          "process": {
+            "review": {
+              "enabled": true,
+              "inline": true,
+              "level": "standard"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
